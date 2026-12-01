@@ -34,6 +34,12 @@ test_keyboard_layout = executable('test-keyboard-layout',
 )
 test('keyboard-layout', test_keyboard_layout)
 
+if host_machine.system() not in ['windows', 'darwin']
+  test('weak-gtk-symbols', find_program('check-weak-gtk-symbols.sh'),
+    args: [ gtk4_frdp_lib ],
+  )
+endif
+
 test_dib = executable('test-dib', 'test-dib.c', '../src/frdp-dib.c',
   include_directories: include_directories('../src'),
   dependencies: [ dependency('gtk4') ],
