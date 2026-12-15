@@ -95,6 +95,21 @@ def test_password_write_only():
     check(not readable and value is None, "password property is write-only")
 
 
+def test_scale_and_shared_folder_properties():
+    display = GtkFrdp.Display()
+    check(display.props.desktop_scale_factor == 0, "desktop-scale-factor defaults to 0 (server default)")
+    check(display.props.shared_folder is None, "shared-folder defaults to none")
+    check(display.props.shared_folder_name is None, "shared-folder-name defaults to none")
+    display.props.desktop_scale_factor = 200
+    check(display.props.desktop_scale_factor == 200, "desktop-scale-factor round-trips")
+    display.props.desktop_scale_factor = 50
+    check(display.props.desktop_scale_factor == 0, "desktop-scale-factor below 100 means default")
+    display.props.shared_folder = "/tmp"
+    display.props.shared_folder_name = "files"
+    check(display.props.shared_folder == "/tmp", "shared-folder round-trips")
+    check(display.props.shared_folder_name == "files", "shared-folder-name round-trips")
+
+
 class ClosingServer:
     """Loopback TCP server that accepts and immediately closes.
 
@@ -255,6 +270,25 @@ def test_close_while_initializing():
     check_freed(refs, "widget is freed after closing during setup")
 
 
+def test_connect_with_scale_and_shared_folder():
+    """The settings are applied on the session thread before the handshake;
+    a connection with them set fails the same way as one without."""
+    server = ClosingServer()
+    window, display = new_window_with_display()
+    display.props.desktop_scale_factor = 175
+    display.props.shared_folder = GLib.get_tmp_dir()
+    display.props.shared_folder_name = "files"
+    state = watch(display)
+    display.open_host("127.0.0.1", server.port)
+    done = run_until(lambda: state["disconnected"] > 0, 15)
+    check(done, "connection with scale and shared folder set ends cleanly")
+    check(state["signal"] == "rdp-error", f"its failure is a connection error ({state['signal']})")
+    server.close()
+    refs = [window, display]
+    del window, display
+    check_freed(refs, "widget with scale and shared folder is freed")
+
+
 def test_reconnect_after_failure():
     server = ClosingServer()
     window, display = new_window_with_display()
@@ -305,7 +339,9 @@ def main():
         return SKIP
     # test_cold_start must make the process's first connection.
     for test in (test_create_destroy, test_password_write_only, test_cold_start,
-                 test_handshake_failure, test_refused_port,
+                 test_scale_and_shared_folder_properties,
+                 test_handshake_failure, test_connect_with_scale_and_shared_folder,
+                 test_refused_port,
                  test_close_while_initializing, test_close_while_connecting,
                  test_reconnect_after_failure):
         print(f"# {test.__name__}")
