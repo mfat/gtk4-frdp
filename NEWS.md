@@ -1,6 +1,6 @@
 # gtk4-frdp releases
 
-## Unreleased
+## 0.3.0 (2026-12-15)
 
 - New `desktop-scale-factor` property: the scale the server draws its
   desktop at (100-500 %, Windows' display "Scale"), for high-resolution
