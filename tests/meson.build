@@ -46,6 +46,13 @@ test_dib = executable('test-dib', 'test-dib.c', '../src/frdp-dib.c',
 )
 test('dib', test_dib)
 
+test_clipboard_text = executable('test-clipboard-text',
+  'test-clipboard-text.c', '../src/frdp-clipboard-text.c',
+  include_directories: include_directories('../src'),
+  dependencies: deps,
+)
+test('clipboard-text', test_clipboard_text)
+
 python = find_program('python3', required: false)
 if get_option('introspection') and python.found()
   test('widget', python,
