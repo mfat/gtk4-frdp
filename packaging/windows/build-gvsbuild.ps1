@@ -15,8 +15,8 @@
 param(
     [string]$GvsbuildVersion = "2026.8.0",
     [string]$GvsbuildSha256 = "1f95a92d037f5292da05e6ab1037032ff21ddb7b20d4ac8e83e3674c864c07b0",
-    [string]$FreeRdpVersion = "3.32.1",
-    [string]$FreeRdpSha256 = "3021cf8848efbd0064664e187cb61e6101e4e74a4d8ffb495d9f7715e22d67de",
+    [string]$FreeRdpVersion = "3.35.0",
+    [string]$FreeRdpSha256 = "573106e98d0a5cc74d7321ac0966bc0a73a5e02f2c0acca72a2de30fbe39acb8",
     [string]$Work = "$PWD\_win"
 )
 $ErrorActionPreference = "Stop"

@@ -1,5 +1,11 @@
 # gtk4-frdp releases
 
+## Unreleased
+
+- Windows builds use FreeRDP 3.35.0 (was 3.32.1): faster decoding,
+  gateway connections that survive a broker redirect, and clearer
+  disconnect reasons. The library builds and runs unchanged against it.
+
 ## 0.3.0 (2026-12-15)
 
 - New `desktop-scale-factor` property: the scale the server draws its
