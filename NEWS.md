@@ -1,6 +1,6 @@
 # gtk4-frdp releases
 
-## Unreleased
+## 0.3.1 (2026-12-21)
 
 - Text copied in the session keeps its non-English characters with
   FreeRDP 3.35 and later. FreeRDP 3.35 changed what WinPR's "text/plain"
